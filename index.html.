@@ -1,0 +1,453 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DRIVER KZ — Ваш личный водитель</title>
+<meta name="description" content="Трезвый водитель в Астане. Доставим вас и ваш автомобиль домой безопасно.">
+<style>
+:root{
+  --blue:#1769e8;
+  --dark:#17202d;
+  --muted:#697586;
+  --bg:#f4f6f9;
+  --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--dark);
+  background:var(--bg);
+  line-height:1.5;
+}
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font:inherit}
+.container{width:min(1160px,92%);margin:auto}
+header{
+  background:#fff;
+  border-bottom:1px solid #e9edf2;
+  position:sticky;top:0;z-index:20;
+}
+.nav{
+  height:76px;display:flex;align-items:center;
+  justify-content:space-between;gap:20px;
+}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--blue)}
+.navlinks{display:flex;gap:30px;color:#596579;font-size:14px}
+.navlinks a:hover{color:var(--blue)}
+.navbutton,.primary{
+  background:var(--blue);color:white;border:0;
+  padding:14px 22px;border-radius:10px;
+  font-weight:700;cursor:pointer;
+  display:inline-block;text-align:center;
+}
+.navbutton:hover,.primary:hover{background:#0755c9}
+.menu{display:none;background:none;border:0;font-size:27px}
+.hero{
+  background:#fff;padding:48px 0 60px;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1fr 1.15fr;
+  gap:42px;align-items:center;
+}
+.eyebrow{
+  color:var(--blue);font-size:12px;font-weight:800;
+  letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:18px;
+}
+h1{font-size:clamp(38px,5vw,65px);line-height:1.04;letter-spacing:-2px}
+h1 span{color:var(--blue)}
+.hero-text{color:var(--muted);font-size:17px;margin:22px 0 28px;max-width:440px}
+.hero-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.secondary{font-weight:700;color:var(--dark);font-size:14px}
+.hero-note{margin-top:30px;color:#7c8795;font-size:13px}
+.hero-image{
+  min-height:390px;border-radius:24px;overflow:hidden;
+  background:
+   linear-gradient(90deg,rgba(12,25,45,.05),rgba(12,25,45,.05)),
+   url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=85') center/cover;
+  position:relative;
+}
+.image-label{
+  position:absolute;bottom:20px;left:20px;
+  background:rgba(255,255,255,.94);padding:13px 17px;
+  border-radius:12px;font-size:13px;font-weight:700;
+}
+.features{padding:28px 0}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feature{
+  background:#fff;padding:22px;border:1px solid #e9edf2;
+  border-radius:15px;display:flex;gap:14px;align-items:center;
+}
+.feature-icon{
+  width:45px;height:45px;border-radius:12px;
+  background:#eaf2ff;color:var(--blue);
+  display:grid;place-items:center;font-size:21px;flex-shrink:0;
+}
+.feature strong{display:block;font-size:14px}
+.feature small{color:var(--muted);font-size:12px}
+section{padding:75px 0}
+.section-head{text-align:center;margin-bottom:38px}
+.section-head h2{font-size:clamp(28px,4vw,40px);letter-spacing:-1px}
+.section-head p{color:var(--muted);margin-top:10px}
+.order-layout{
+  display:grid;grid-template-columns:.85fr 1.15fr;
+  gap:28px;align-items:start;
+}
+.info-panel{
+  background:var(--dark);color:white;border-radius:20px;
+  padding:32px;min-height:100%;
+}
+.info-panel h3{font-size:27px;line-height:1.2;margin-bottom:16px}
+.info-panel p{color:#c0c9d5;font-size:14px}
+.info-list{margin-top:28px;display:grid;gap:17px}
+.info-item{display:flex;gap:12px;align-items:center;font-size:14px}
+.info-item span{color:#78aaff;font-size:20px}
+.form-card{
+  background:#fff;border:1px solid #e7ebf0;
+  border-radius:20px;padding:30px;
+  box-shadow:0 12px 35px rgba(20,40,70,.04);
+}
+.form-card h3{font-size:23px;margin-bottom:6px}
+.form-card>p{color:var(--muted);font-size:13px;margin-bottom:22px}
+.field{margin-bottom:15px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+.field input,.field select,.field textarea{
+  width:100%;padding:14px;border:1px solid #dce2ea;
+  border-radius:9px;background:#fbfcfe;outline:none;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:var(--blue);background:white;
+}
+.field textarea{min-height:85px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.full{width:100%}
+.notice{font-size:11px;color:#8a94a2;margin-top:12px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{
+  background:#fff;border:1px solid #e8edf3;
+  border-radius:16px;padding:25px;
+}
+.step-number{color:var(--blue);font-weight:900;font-size:13px}
+.step h3{font-size:18px;margin:13px 0 8px}
+.step p{font-size:13px;color:var(--muted)}
+.price-box{
+  background:#eaf2ff;border:1px solid #d6e6ff;
+  padding:28px;border-radius:18px;text-align:center;
+  max-width:650px;margin:auto;
+}
+.price-box h3{font-size:24px}
+.price-box p{color:var(--muted);font-size:14px;margin:8px 0 20px}
+.price-input{
+  display:flex;gap:10px;justify-content:center;flex-wrap:wrap;
+}
+.price-input input{
+  width:150px;padding:13px;border:1px solid #ccd9ec;
+  border-radius:9px;background:#fff;
+}
+.price-result{font-size:25px;font-weight:900;color:var(--blue);margin-top:18px}
+.driver-section{background:#fff}
+.driver-layout{
+  display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;
+}
+.driver-layout h2{font-size:36px;line-height:1.12}
+.driver-layout p{color:var(--muted);margin:16px 0}
+.driver-points{display:grid;gap:12px;margin-top:20px;font-size:14px}
+.driver-points span{color:var(--blue);font-weight:900;margin-right:8px}
+footer{background:#131d2a;color:white;padding:38px 0}
+.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p{color:#aeb9c8;font-size:13px;margin-top:8px}
+footer a{color:#fff}
+.toast{
+  display:none;background:#e8f7ed;color:#176c35;
+  padding:14px;border-radius:9px;margin-top:14px;font-size:13px;
+}
+@media(max-width:800px){
+ .navlinks{
+  display:none;position:absolute;top:76px;left:0;right:0;
+  background:#fff;padding:20px;flex-direction:column;
+  border-bottom:1px solid #eee;
+ }
+ .navlinks.open{display:flex}
+ .menu{display:block}
+ .navbutton{display:none}
+ .hero-grid,.order-layout,.driver-layout{grid-template-columns:1fr}
+ .hero{padding-top:30px}
+ .hero-image{min-height:260px;grid-row:1}
+ .feature-grid{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr}
+ section{padding:55px 0}
+ .info-panel{min-height:auto}
+}
+@media(max-width:480px){
+ h1{font-size:42px}
+ .two{grid-template-columns:1fr}
+ .form-card{padding:21px}
+ .hero-image{min-height:220px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="container nav">
+  <a class="logo" href="#">DRIVER <span>KZ</span></a>
+  <nav class="navlinks" id="navlinks">
+   <a href="#how">Как работает</a>
+   <a href="#order">Заказать</a>
+   <a href="#price">Стоимость</a>
+   <a href="#drivers">Водителям</a>
+  </nav>
+  <a class="navbutton" href="#order">Заказать водителя</a>
+  <button class="menu" id="menu" aria-label="Открыть меню">☰</button>
+ </div>
+</header>
+
+<main>
+ <div class="hero">
+  <div class="container hero-grid">
+   <div>
+    <div class="eyebrow">Ваш личный водитель</div>
+    <h1>Вы отдыхаете.<br><span>Мы за рулём.</span></h1>
+    <p class="hero-text">
+     Трезвый водитель доставит вас и ваш автомобиль домой.
+     Комфортно, безопасно и без лишних забот.
+    </p>
+    <div class="hero-actions">
+     <a class="primary" href="#order">Заказать водителя</a>
+     <a class="secondary" href="#how">Как это работает →</a>
+    </div>
+    <div class="hero-note">Сервис поездок на вашем автомобиле · Астана</div>
+   </div>
+   <div class="hero-image">
+    <div class="image-label">DRIVER KZ · Ваша безопасность</div>
+   </div>
+  </div>
+ </div>
+
+ <div class="features">
+  <div class="container feature-grid">
+   <div class="feature">
+    <div class="feature-icon">✓</div>
+    <div><strong>Ваш автомобиль</strong><small>Водитель управляет вашей машиной</small></div>
+   </div>
+   <div class="feature">
+    <div class="feature-icon">⌖</div>
+    <div><strong>До нужного адреса</strong><small>Выбираете точку прибытия</small></div>
+   </div>
+   <div class="feature">
+    <div class="feature-icon">24</div>
+    <div><strong>Удобный заказ</strong><small>Оставьте заявку на сайте</small></div>
+   </div>
+  </div>
+ </div>
+
+ <section id="how">
+  <div class="container">
+   <div class="section-head">
+    <div class="eyebrow">Просто и удобно</div>
+    <h2>Как это работает</h2>
+    <p>Всего три шага — и вы дома вместе со своим автомобилем.</p>
+   </div>
+   <div class="steps">
+    <div class="step">
+     <div class="step-number">ШАГ 01</div>
+     <h3>Оставьте заявку</h3>
+     <p>Укажите адрес подачи автомобиля и пункт назначения.</p>
+    </div>
+    <div class="step">
+     <div class="step-number">ШАГ 02</div>
+     <h3>Водитель приедет</h3>
+     <p>С вами свяжутся для подтверждения деталей поездки.</p>
+    </div>
+    <div class="step">
+     <div class="step-number">ШАГ 03</div>
+     <h3>Вы едете домой</h3>
+     <p>Профессиональный водитель доставит вас на вашем автомобиле.</p>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section id="order">
+  <div class="container">
+   <div class="section-head">
+    <div class="eyebrow">Быстрая заявка</div>
+    <h2>Закажите водителя</h2>
+    <p>Заполните форму — мы уточним детали заказа.</p>
+   </div>
+   <div class="order-layout">
+    <div class="info-panel">
+     <h3>Ваш автомобиль останется с вами.</h3>
+     <p>Водитель приезжает к вам и управляет именно вашим автомобилем. Вы спокойно добираетесь до нужного места.</p>
+     <div class="info-list">
+      <div class="info-item"><span>✓</span> Поездка на вашем автомобиле</div>
+      <div class="info-item"><span>✓</span> Согласование маршрута</div>
+      <div class="info-item"><span>✓</span> Предварительное подтверждение заказа</div>
+     </div>
+    </div>
+    <form class="form-card" id="orderForm">
+     <h3>Данные поездки</h3>
+     <p>Поля со звёздочкой обязательны.</p>
+     <div class="field">
+      <label>Ваше имя *</label>
+      <input name="name" required placeholder="Как к вам обращаться">
+     </div>
+     <div class="field">
+      <label>Номер телефона *</label>
+      <input name="phone" type="tel" required placeholder="+7 7XX XXX XX XX">
+     </div>
+     <div class="field">
+      <label>Откуда забрать автомобиль *</label>
+      <input name="from" required placeholder="Адрес подачи">
+     </div>
+     <div class="field">
+      <label>Куда доставить *</label>
+      <input name="to" required placeholder="Адрес назначения">
+     </div>
+     <div class="two">
+      <div class="field">
+       <label>Дата</label>
+       <input name="date" type="date">
+      </div>
+      <div class="field">
+       <label>Время</label>
+       <input name="time" type="time">
+      </div>
+     </div>
+     <div class="field">
+      <label>Дополнительная информация</label>
+      <textarea name="comment" placeholder="Марка автомобиля, пожелания..."></textarea>
+     </div>
+     <button class="primary full" type="submit">Отправить заявку</button>
+     <div class="notice">Тестовая версия сайта: заявка пока сохраняется только в этом браузере и не отправляется оператору.</div>
+     <div class="toast" id="orderToast">Заявка сохранена в тестовом режиме.</div>
+    </form>
+   </div>
+  </div>
+ </section>
+
+ <section id="price">
+  <div class="container">
+   <div class="section-head">
+    <div class="eyebrow">Планируйте заранее</div>
+    <h2>Предварительный расчёт</h2>
+    <p>Укажите примерное расстояние поездки.</p>
+   </div>
+   <div class="price-box">
+    <h3>Узнайте ориентировочную стоимость</h3>
+    <p>Демонстрационный расчёт по условному тарифу 1 000 ₸ за километр.</p>
+    <div class="price-input">
+     <input id="distance" type="number" min="1" placeholder="Расстояние, км">
+     <button class="primary" id="calculate" type="button">Рассчитать</button>
+    </div>
+    <div class="price-result" id="priceResult">— ₸</div>
+    <div class="notice">Это пример, не утверждённый тариф. Итоговую цену нужно согласовать с оператором.</div>
+   </div>
+  </div>
+ </section>
+
+ <section class="driver-section" id="drivers">
+  <div class="container driver-layout">
+   <div>
+    <div class="eyebrow">Станьте частью команды</div>
+    <h2>Хотите работать водителем?</h2>
+    <p>Оставьте контакты. После запуска сервиса мы сможем связаться с вами для обсуждения сотрудничества.</p>
+    <div class="driver-points">
+     <div><span>✓</span> Гибкий график</div>
+     <div><span>✓</span> Заявки от клиентов сервиса</div>
+     <div><span>✓</span> Работа в своём городе</div>
+    </div>
+   </div>
+   <form class="form-card" id="driverForm">
+    <h3>Анкета водителя</h3>
+    <p>Оставьте информацию о себе.</p>
+    <div class="field">
+     <label>Имя *</label>
+     <input name="name" required placeholder="Ваше имя">
+    </div>
+    <div class="field">
+     <label>Телефон *</label>
+     <input name="phone" type="tel" required placeholder="+7 7XX XXX XX XX">
+    </div>
+    <div class="field">
+     <label>Город *</label>
+     <input name="city" required placeholder="Например, Астана">
+    </div>
+    <div class="field">
+     <label>Опыт вождения</label>
+     <select name="experience">
+      <option value="">Выберите</option>
+      <option>До 2 лет</option>
+      <option>2–5 лет</option>
+      <option>5–10 лет</option>
+      <option>Более 10 лет</option>
+     </select>
+    </div>
+    <button class="primary full" type="submit">Отправить анкету</button>
+    <div class="notice">Тестовый режим: анкета сохраняется только в этом браузере.</div>
+    <div class="toast" id="driverToast">Анкета сохранена в тестовом режиме.</div>
+   </form>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="container footer-row">
+  <div>
+   <div class="logo">DRIVER <span>KZ</span></div>
+   <p>Ваш личный водитель. Ваша безопасность.</p>
+  </div>
+  <div>
+   <p>Сервис запускается в Астане.</p>
+   <p>© 2026 DRIVER KZ</p>
+  </div>
+ </div>
+</footer>
+
+<script>
+const menu=document.getElementById('menu');
+const nav=document.getElementById('navlinks');
+
+menu.addEventListener('click',()=>{
+ nav.classList.toggle('open');
+});
+nav.querySelectorAll('a').forEach(link=>{
+ link.addEventListener('click',()=>nav.classList.remove('open'));
+});
+
+document.getElementById('calculate').addEventListener('click',()=>{
+ const km=Number(document.getElementById('distance').value);
+ const result=document.getElementById('priceResult');
+ if(!Number.isFinite(km)||km<=0){
+  result.textContent='Введите расстояние';
+  return;
+ }
+ result.textContent=(km*1000).toLocaleString('ru-RU')+' ₸';
+});
+
+function saveTestForm(formId,key,toastId){
+ const form=document.getElementById(formId);
+ form.addEventListener('submit',(event)=>{
+  event.preventDefault();
+  const data=Object.fromEntries(new FormData(form).entries());
+  data.createdAt=new Date().toISOString();
+  try{
+   const old=JSON.parse(localStorage.getItem(key)||'[]');
+   old.push(data);
+   localStorage.setItem(key,JSON.stringify(old));
+   document.getElementById(toastId).style.display='block';
+   form.reset();
+  }catch(error){
+   alert('Не удалось сохранить данные в браузере.');
+  }
+ });
+}
+saveTestForm('orderForm','driver_kz_test_orders','orderToast');
+saveTestForm('driverForm','driver_kz_test_drivers','driverToast');
+</script>
+</body>
+</html>
